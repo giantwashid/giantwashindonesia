@@ -1,0 +1,82 @@
+/* Beranda giantwash.id - warna Brand Kit: kuning, oranye, abu, putih. Huruf Fredoka + Montserrat. Hanya dipakai halaman depan. */
+:root { --yellow: #FFD100; --orange: #F78C3B; --gray: #9BA198; --white: #ffffff; --ink: #262622; --soft: #F3F4F1; --line: #dfe2dc; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: Montserrat, system-ui, sans-serif; line-height: 1.6; }
+img { max-width: 100%; }
+.box { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3, .btn, .badge, .num, .step, .big { font-family: Fredoka, system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--ink); }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Menu atas */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 2px solid var(--line); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.logo { display: flex; }
+.logo img { height: 48px; width: auto; }
+.links { display: flex; gap: 26px; }
+.links a { text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .6px; padding: 10px 0; }
+.links a:hover { box-shadow: inset 0 -4px 0 var(--yellow); }
+
+/* Tombol */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--orange); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; text-align: center; }
+.btn:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--ink); }
+.btn.small { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.btn.ghost, .btn.white { background: var(--white); }
+.btn.dark { background: var(--ink); color: var(--white); box-shadow: 4px 4px 0 rgba(0, 0, 0, .25); }
+
+/* Hero */
+.hero { background: var(--yellow) linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px) 0 0 / 44px 44px; border-bottom: 3px solid var(--ink); }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+.hero-text { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.badge { background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-weight: 600; font-size: 15px; }
+h1 { font-size: clamp(56px, 9vw, 112px); line-height: .98; font-weight: 700; letter-spacing: -1px; }
+h1 .mark { display: inline-block; background: var(--orange); color: var(--white); -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; border: 3px solid var(--ink); border-radius: 22px; padding: 4px 22px 10px; transform: rotate(-2deg); margin-top: 10px; }
+.lead { font-size: 19px; font-weight: 500; max-width: 480px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.actions.center { justify-content: center; }
+.photo { aspect-ratio: 4 / 3; border: 3px solid var(--ink); border-radius: 28px; background: var(--soft); box-shadow: 10px 10px 0 var(--gray); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #5d625a; font-weight: 600; }
+.photo svg { width: 92px; height: 92px; fill: none; stroke: var(--gray); stroke-width: 3; stroke-linecap: round; }
+
+/* Bagian */
+.sec { padding: 76px 0; }
+.sec.soft { background: var(--soft); border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+.kicker { display: inline-block; font-weight: 700; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: #5d625a; border-left: 6px solid var(--orange); padding-left: 10px; margin-bottom: 12px; }
+h2 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; font-weight: 700; }
+h2 .mark { box-shadow: inset 0 -0.34em 0 var(--yellow); }
+h3 { font-size: 22px; font-weight: 600; line-height: 1.25; }
+.cards { display: grid; gap: 18px; margin: 32px 0 0; padding: 0; list-style: none; }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--white); border: 2px solid var(--gray); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.num { font-size: 40px; font-weight: 700; color: var(--orange); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; line-height: 1; }
+.step { width: 46px; height: 46px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+.card.dark { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.big { font-size: 64px; font-weight: 700; color: var(--yellow); line-height: 1; }
+
+/* Ajakan */
+.cta { background: var(--orange); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 68px 0; text-align: center; }
+.cta .box { display: flex; flex-direction: column; gap: 18px; align-items: center; }
+.cta p { font-size: 18px; font-weight: 600; }
+
+/* Kaki halaman */
+.foot { background: var(--gray); }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-top: 24px; padding-bottom: 96px; font-size: 14px; font-weight: 600; }
+
+/* Tombol WhatsApp mengambang */
+.fab { position: fixed; right: 18px; bottom: 18px; z-index: 20; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 20px; border-radius: 999px; background: var(--white); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-family: Fredoka, system-ui, sans-serif; font-weight: 600; text-decoration: none; }
+.fab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+@media (max-width: 900px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 48px; }
+  .cards.three, .cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .links { display: none; }
+  .logo img { height: 40px; }
+  .sec { padding: 52px 0; }
+  .cards.two, .cards.three, .cards.four { grid-template-columns: minmax(0, 1fr); }
+  .actions, .actions .btn { width: 100%; }
+}

@@ -1,98 +1,130 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nama Perusahaan – Company Profile</title>
-  <meta name="description" content="Profil perusahaan Nama Perusahaan: layanan, tentang kami, dan kontak.">
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFD100">
+<title>Giantwash – Laundry Self-Service 24 Jam di Permata Medang (Segera Hadir)</title>
+<meta name="description" content="Giantwash, laundry self-service 24 jam untuk cuci dan kering di Permata Medang, Tangerang. Segera hadir. Cuci Gampang, Kapan Aja.">
+<meta property="og:title" content="Giantwash – Segera Hadir di Permata Medang">
+<meta property="og:description" content="Laundry self-service 24 jam. Cuci Gampang, Kapan Aja.">
+<meta property="og:image" content="https://www.giantwash.id/img/logo-giantwash.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/home.css?v=20261214">
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#" class="logo">Nama<span>Perusahaan</span></a>
-      <button class="menu-btn" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
-      <nav class="links">
-        <a href="#tentang">Tentang</a>
-        <a href="#layanan">Layanan</a>
-        <a href="#keunggulan">Keunggulan</a>
-        <a href="#kontak">Kontak</a>
-        <a href="/admin/" class="btn-sm">Login Admin</a>
-      </nav>
-    </div>
-  </header>
 
+<header class="nav">
+  <div class="box nav-in">
+    <a class="logo" href="#atas"><img src="/img/logo-giantwash.png" alt="Giantwash" width="156" height="48"></a>
+    <nav class="links" aria-label="Menu halaman">
+      <a href="#layanan">Layanan</a>
+      <a href="#cara">Cara Cuci</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+    <a class="btn small" href="https://wa.me/6281805069599?text=Halo%20Giantwash%2C%20mau%20tanya%20info%20bukanya." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="atas">
   <section class="hero">
-    <div class="container">
-      <h1>Solusi terpercaya untuk bisnis Anda</h1>
-      <p>Tagline singkat perusahaan Anda di sini. Jelaskan dalam satu kalimat apa yang perusahaan Anda lakukan dan untuk siapa.</p>
-      <a href="#kontak" class="btn">Hubungi Kami</a>
-    </div>
-  </section>
-
-  <section id="tentang" class="section">
-    <div class="container grid-2">
-      <div>
-        <h2>Tentang Kami</h2>
-        <p>Didirikan pada tahun 20XX, Nama Perusahaan bergerak di bidang ... . Ganti paragraf ini dengan sejarah singkat, visi, dan misi perusahaan.</p>
-        <p><strong>Visi:</strong> Menjadi ...<br><strong>Misi:</strong> Memberikan ...</p>
+    <div class="box hero-in">
+      <div class="hero-text">
+        <span class="badge">SEGERA HADIR di Permata Medang</span>
+        <h1>Cucian <span class="mark">numpuk?</span></h1>
+        <p class="lead">Laundry self-service <b>24 jam</b> untuk cuci dan kering. Cuci gampang, kapan aja.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/6281805069599?text=Halo%20Giantwash%2C%20mau%20tanya%20info%20bukanya." target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+          <a class="btn ghost" href="https://www.instagram.com/giantwash.id/" target="_blank" rel="noopener">Follow @giantwash.id</a>
+        </div>
       </div>
-      <div class="stats">
-        <div><b>10+</b><span>Tahun pengalaman</span></div>
-        <div><b>500+</b><span>Pelanggan</span></div>
-        <div><b>25</b><span>Karyawan</span></div>
-        <div><b>3</b><span>Cabang</span></div>
+      <div class="photo" role="img" aria-label="Foto outlet Giantwash menyusul">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="7"></rect><circle cx="32" cy="36" r="13"></circle><path d="M20 17h8M42 17h2"></path><path d="M22 38c3-3 7 3 10 0s7 3 10 0"></path></svg>
+        <span>Foto outlet menyusul</span>
       </div>
     </div>
   </section>
 
-  <section id="layanan" class="section alt">
-    <div class="container">
-      <h2>Layanan Kami</h2>
-      <div class="cards">
-        <article class="card"><h3>Layanan 1</h3><p>Deskripsi singkat layanan atau produk pertama.</p></article>
-        <article class="card"><h3>Layanan 2</h3><p>Deskripsi singkat layanan atau produk kedua.</p></article>
-        <article class="card"><h3>Layanan 3</h3><p>Deskripsi singkat layanan atau produk ketiga.</p></article>
+  <section id="layanan" class="sec">
+    <div class="box">
+      <span class="kicker">Layanan</span>
+      <h2>Cuci sendiri, <span class="mark">tanpa ribet</span></h2>
+      <div class="cards three">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Cuci</h3>
+          <p>Bawa cucianmu, pilih mesin, lalu cuci sendiri.</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>Kering</h3>
+          <p>Keringkan di mesin pengering, tidak perlu menunggu matahari.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Deterjen &amp; Pewangi</h3>
+          <p>Lupa bawa? Deterjen dan pewangi tersedia di outlet.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="keunggulan" class="section">
-    <div class="container">
-      <h2>Kenapa Memilih Kami</h2>
-      <ul class="checks">
-        <li>Tim berpengalaman dan profesional</li>
-        <li>Harga kompetitif dan transparan</li>
-        <li>Layanan cepat dan responsif</li>
-        <li>Bergaransi dan terpercaya</li>
-      </ul>
+  <section id="cara" class="sec soft">
+    <div class="box">
+      <span class="kicker">Cara cuci</span>
+      <h2>Empat langkah, <span class="mark">beres</span></h2>
+      <ol class="cards four">
+        <li class="card"><span class="step">1</span><h3>Bawa cucian</h3><p>Datang kapan saja setelah kami buka, 24 jam.</p></li>
+        <li class="card"><span class="step">2</span><h3>Masukkan ke mesin cuci</h3><p>Tambahkan deterjen dan pewangi, lalu nyalakan.</p></li>
+        <li class="card"><span class="step">3</span><h3>Pindahkan ke pengering</h3><p>Setelah selesai dicuci, keringkan.</p></li>
+        <li class="card"><span class="step">4</span><h3>Lipat dan bawa pulang</h3><p>Cucian bersih dan kering, siap dibawa.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="kontak" class="section alt">
-    <div class="container grid-2">
-      <div>
-        <h2>Kontak</h2>
-        <p>📍 Alamat lengkap perusahaan, Kota</p>
-        <p>📞 0812-0000-0000</p>
-        <p>✉️ info@namaperusahaan.com</p>
-        <p>🕘 Senin–Jumat, 08.00–17.00</p>
+  <section id="lokasi" class="sec">
+    <div class="box">
+      <span class="kicker">Lokasi</span>
+      <h2>Giantwash <span class="mark">Permata Medang</span></h2>
+      <div class="cards two">
+        <article class="card">
+          <h3>Alamat</h3>
+          <p>Jl. Permata Medang Blok BI/B No. 1, Medang, Pagedangan, Kabupaten Tangerang, Banten 15334</p>
+          <a class="btn small" href="https://maps.app.goo.gl/g6NSvoyx5cuQ8DUR6" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </article>
+        <article class="card dark">
+          <h3>Jam buka</h3>
+          <p class="big">24 Jam</p>
+          <p>Mulai berlaku saat outlet dibuka. Tanggal buka akan kami umumkan.</p>
+        </article>
       </div>
-      <form id="contact-form" class="form">
-        <input name="name" placeholder="Nama" required>
-        <input name="email" type="email" placeholder="Email" required>
-        <input name="phone" placeholder="No. HP (opsional)">
-        <textarea name="message" rows="4" placeholder="Pesan" required></textarea>
-        <button class="btn" type="submit">Kirim Pesan</button>
-        <p id="form-status" class="status"></p>
-      </form>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="container">© <span id="year"></span> Nama Perusahaan. Semua hak dilindungi.</div>
-  </footer>
+  <section class="cta">
+    <div class="box">
+      <h2>Mau dikabari waktu buka?</h2>
+      <p>Chat kami di WhatsApp atau follow Instagram, Kak.</p>
+      <div class="actions center">
+        <a class="btn dark" href="https://wa.me/6281805069599?text=Halo%20Giantwash%2C%20kabari%20saya%20kalau%20sudah%20buka%20ya." target="_blank" rel="noopener">WhatsApp 0818-0506-9599</a>
+        <a class="btn white" href="https://www.instagram.com/giantwash.id/" target="_blank" rel="noopener">Instagram @giantwash.id</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <script src="/script.js"></script>
+<footer class="foot">
+  <div class="box foot-in">
+    <span>© 2026 Giantwash. Cuci Gampang, Kapan Aja.</span>
+    <a href="/karyawan/">Masuk karyawan</a>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/6281805069599?text=Halo%20Giantwash%2C%20mau%20tanya%20info%20bukanya." target="_blank" rel="noopener" aria-label="Chat WhatsApp Giantwash">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 1c-1.2-.4-2-1.3-2.4-2.4l1-1-1-2z"></path></svg>
+  <span>Chat</span>
+</a>
+
 </body>
 </html>
