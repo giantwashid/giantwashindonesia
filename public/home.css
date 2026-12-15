@@ -80,3 +80,74 @@ h3 { font-size: 22px; font-weight: 600; line-height: 1.25; }
   .cards.two, .cards.three, .cards.four { grid-template-columns: minmax(0, 1fr); }
   .actions, .actions .btn { width: 100%; }
 }
+
+/* ===== Gerakan (2026-12-15) ===== */
+
+/* Gelembung sabun naik di bagian atas */
+.hero { position: relative; overflow: hidden; }
+.hero-in { position: relative; z-index: 1; }
+.bubbles { position: absolute; inset: 0; pointer-events: none; }
+.bubbles i { position: absolute; bottom: -90px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,.95); background: radial-gradient(circle at 32% 30%, #fff 0 12%, rgba(255,255,255,.45) 13% 45%, rgba(255,255,255,.2) 100%); animation: rise 11s linear infinite; }
+.bubbles i:nth-child(1) { left: 4%; width: 54px; height: 54px; }
+.bubbles i:nth-child(2) { left: 18%; width: 22px; height: 22px; animation-duration: 8s; animation-delay: -3s; }
+.bubbles i:nth-child(3) { left: 33%; animation-duration: 13s; animation-delay: -7s; }
+.bubbles i:nth-child(4) { left: 47%; width: 70px; height: 70px; animation-duration: 15s; animation-delay: -2s; }
+.bubbles i:nth-child(5) { left: 58%; width: 18px; height: 18px; animation-duration: 7s; animation-delay: -5s; }
+.bubbles i:nth-child(6) { left: 72%; width: 32px; height: 32px; animation-duration: 10s; animation-delay: -8s; }
+.bubbles i:nth-child(7) { left: 84%; width: 60px; height: 60px; animation-duration: 14s; animation-delay: -10s; }
+.bubbles i:nth-child(8) { left: 94%; width: 26px; height: 26px; animation-duration: 9s; animation-delay: -1s; }
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translate(26px, -420px); }
+  90% { opacity: .9; }
+  100% { transform: translate(-10px, -860px); opacity: 0; }
+}
+
+/* Judul dan tombol masuk bergantian saat halaman dibuka */
+.hero-text > * { animation: masuk .7s cubic-bezier(.2,.8,.3,1.2) backwards; }
+.hero-text > :nth-child(2) { animation-delay: .12s; }
+.hero-text > :nth-child(3) { animation-delay: .26s; }
+.hero-text > :nth-child(4) { animation-delay: .38s; }
+@keyframes masuk { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+h1 .mark { animation: goyang 4s ease-in-out 1s infinite; }
+@keyframes goyang { 0%, 70%, 100% { transform: rotate(-2deg); } 76% { transform: rotate(1.5deg) scale(1.04); } 82% { transform: rotate(-4deg) scale(1.04); } 88% { transform: rotate(-1deg); } }
+
+/* Kotak foto melayang dan isi mesin cuci berputar */
+.photo { animation: masuk .8s ease-out .2s backwards, melayang 5s ease-in-out 1s infinite; }
+@keyframes melayang { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.photo .drum { transform-origin: 32px 36px; animation: putar 2.6s linear infinite; }
+@keyframes putar { to { transform: rotate(360deg); } }
+
+/* Teks berjalan */
+.ticker { overflow: hidden; background: var(--ink); color: var(--white); border-bottom: 3px solid var(--ink); }
+.ticker-track { display: flex; width: max-content; }
+.ticker-track.run { animation: jalan 30s linear infinite; }
+.ticker-group { display: flex; }
+.ticker span { display: inline-flex; align-items: center; white-space: nowrap; padding: 14px 0; font-family: Fredoka, system-ui, sans-serif; font-weight: 600; font-size: 19px; text-transform: uppercase; letter-spacing: .5px; }
+.ticker span::after { content: ""; width: 14px; height: 14px; margin: 0 26px; border-radius: 50%; background: var(--yellow); }
+.ticker span:nth-child(even)::after { background: var(--orange); }
+@keyframes jalan { to { transform: translateX(-50%); } }
+
+/* Kilau lewat di tombol utama */
+.btn.shine { position: relative; overflow: hidden; }
+.btn.shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transform: skewX(-18deg); animation: kilau 3.2s ease-in-out infinite; }
+@keyframes kilau { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+
+/* Kartu muncul saat digulir, terangkat saat disentuh kursor */
+.wait { opacity: 0; }
+.card { transition: translate .2s ease, box-shadow .2s ease; }
+.card:hover { translate: 0 -8px; box-shadow: 8px 8px 0 var(--yellow); }
+.card:hover .step { animation: lompat .6s ease; }
+@keyframes lompat { 40% { transform: translateY(-8px) rotate(-8deg); } }
+
+/* Denyut di tombol WhatsApp melayang */
+.fab::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 3px solid var(--orange); animation: denyut 2s ease-out infinite; pointer-events: none; }
+@keyframes denyut { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.6); } }
+
+/* Pengguna yang mematikan animasi di perangkatnya melihat halaman diam */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .bubbles { display: none; }
+}
