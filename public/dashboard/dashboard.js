@@ -8,7 +8,8 @@ const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate(
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const fmtD = (s) => { const d = new Date(s + 'T00:00:00'); return `${d.getDate()} ${BULAN[d.getMonth()]}`; };
 const num = (n) => Math.round(Number(n) || 0).toLocaleString('id-ID');
-const short = (n) => { n = Number(n) || 0; const a = Math.abs(n), s = n < 0 ? '−' : ''; return s + (a >= 1e6 ? (a / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' jt' : a >= 1e3 ? Math.round(a / 1e3) + ' rb' : String(Math.round(a))); };
+// Angka ditulis lengkap (owner 2026-12-17: jangan disingkat jadi jt/rb).
+const short = (n) => { n = Number(n) || 0; return (n < 0 ? '−' : '') + num(Math.abs(n)); };
 const money = (n) => (n < 0 ? '(' + rp(-n) + ')' : rp(n));
 const signed = (n) => (n < 0 ? '−' : '') + rp(Math.abs(n));
 const isOwner = (e) => e.role === 'owner';
@@ -149,14 +150,15 @@ function kpis(sales, psales, purch, ppurch) {
   const S = sum(sales), PS = sum(psales), N = inv(sales), PN = inv(psales), C = sum(purch), PC = sum(ppurch);
   const net = isLine(iso(new Date()).slice(0, 7), /^net profit/i);
   const items = [
-    { k: 'Penjualan', v: short(S), f: rp(S), d: delta(S, PS) },
+    { k: 'Penjualan', v: rp(S), f: '', d: delta(S, PS) },
     { k: 'Jumlah nota', v: num(N), f: N ? `rata-rata ${rp(S / N)} per nota` : '–', d: delta(N, PN) },
-    { k: 'Biaya / pembelian', v: short(C), f: rp(C), d: delta(C, PC) },
-    { k: 'Laba bersih bulan ini', v: net == null ? '–' : short(net), f: net == null ? 'belum ada laporan laba rugi' : signed(net), d: net == null ? '' : 'dari laporan accounting', key: true },
+    { k: 'Biaya / pembelian', v: rp(C), f: '', d: delta(C, PC) },
+    { k: 'Laba bersih bulan ini', v: net == null ? '–' : signed(net), f: net == null ? 'belum ada laporan laba rugi' : '', d: net == null ? '' : 'dari laporan accounting', key: true },
   ];
   $('kpis').replaceChildren(...items.map((x) => {
     const c = el('div', 'kpi' + (x.key ? ' key' : ''));
-    c.append(el('span', 'k', x.k), el('span', 'v', x.v), el('span', 'f', x.f));
+    c.append(el('span', 'k', x.k), el('span', 'v', x.v));
+    if (x.f) c.append(el('span', 'f', x.f));
     if (x.d) c.append(el('span', 'd', x.d));
     return c;
   }));
