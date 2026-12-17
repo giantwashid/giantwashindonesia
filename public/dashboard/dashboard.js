@@ -171,22 +171,53 @@ function trend(rows, t0) {
   const months = [];
   for (let i = 0; i < 6; i++) { const d = new Date(t0.getFullYear(), t0.getMonth() + i, 1); months.push({ key: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`, label: BULAN[d.getMonth()], d }); }
   const list = months.filter((m, i) => by[m.key] || months.slice(0, i).some((x) => by[x.key]) || i === months.length - 1);
-  const max = Math.max(1, ...list.map((m) => by[m.key] || 0));
-  $('trend').replaceChildren(...list.map((m, i) => {
-    const v = by[m.key] || 0;
-    const c = el('div', 'tb' + (i === list.length - 1 ? ' now' : ''));
-    const bar = el('i'); bar.style.height = Math.max(2, (v / max) * 78) + '%';
-    const lbl = el('b'); lbl.append(el('span', 'full', rp(v)), el('span', 'short', short(v))); lbl.title = rp(v);
-    c.append(lbl, bar, el('span', '', m.label));
+  // (bulan terakhir di daftar selalu bulan ini, lihat t0/t1 di load())
+  const first = list[0].d, last = list[list.length - 1].d;
+  // Estimasi bulan berjalan (owner 2026-12-17): omzet s.d. hari ini / jumlah hari berjalan x jumlah hari dalam bulan.
+  const now = new Date(), lastKey = list[list.length - 1].key, act = by[lastKey] || 0;
+  const isNow = last.getFullYear() === now.getFullYear() && last.getMonth() === now.getMonth();
+  const dayNow = now.getDate(), dayAll = new Date(last.getFullYear(), last.getMonth() + 1, 0).getDate();
+  const total = isNow && dayNow < dayAll ? Math.round((act / dayNow) * dayAll) : act;
+  const est = total - act;
+  const max = Math.max(1, ...list.map((m) => (m.key === lastKey ? total : by[m.key] || 0)));
+  $('trend').replaceChildren(...list.map((m) => {
+    const cur = m.key === lastKey, shown = cur ? total : by[m.key] || 0;
+    const c = el('div', 'tb' + (cur ? ' now' : ''));
+    const bar = el('i'); bar.style.height = Math.max(2, (shown / max) * 78) + '%';
+    if (cur && est > 0) {
+      bar.className = 'stack';
+      const e = el('u', 'est'); e.style.flexGrow = est;
+      const a = el('u', 'act'); a.style.flexGrow = act;
+      bar.append(e, a);
+      bar.title = `Aktual ${rp(act)} + estimasi ${rp(est)} = ${rp(total)}`;
+    }
+    const lbl = el('b'); lbl.append(el('span', 'full', rp(shown)), el('span', 'short', short(shown))); lbl.title = rp(shown);
+    c.append(lbl, bar, el('span', '', m.label + (cur && est > 0 ? ' (est.)' : '')));
     return c;
   }));
-  const first = list[0].d, last = list[list.length - 1].d;
   $('trend-range').textContent = `${BULAN[first.getMonth()]} – ${BULAN[last.getMonth()]} ${last.getFullYear()}`;
-  const cur = by[list[list.length - 1].key] || 0, prev = list.length > 1 ? by[list[list.length - 2].key] || 0 : 0;
   const cm = BULAN_PANJANG[last.getMonth()], pm = list.length > 1 ? BULAN_PANJANG[list[list.length - 2].d.getMonth()] : '';
-  if (prev) {
-    const pct = ((cur - prev) / prev) * 100;
-    $('trend-note').textContent = `${cm} ${pct >= 0 ? 'naik' : 'turun'} ${Math.abs(pct).toLocaleString('id-ID', { maximumFractionDigits: 1 })}% dibanding ${pm} (bulan berjalan).`;
+  // Rincian: aktual, estimasi, total.
+  const box = $('trend-split');
+  if (est > 0) {
+    const item = (cls, k, v, f) => { const x = el('div', 'sp ' + cls); x.append(el('span', 'k', k), el('span', 'v', rp(v)), el('span', 'f', f)); return x; };
+    const bl = BULAN[last.getMonth()];
+    box.replaceChildren(
+      item('act', 'Aktual', act, `1–${dayNow} ${bl}`),
+      item('est', 'Estimasi', est, `${dayNow + 1}–${dayAll} ${bl}`),
+      item('tot', `Total ${cm} (est.)`, total, `${rp(act / dayNow)} per hari × ${dayAll} hari`),
+    );
+    box.classList.remove('hidden');
+  } else {
+    box.replaceChildren();
+    box.classList.add('hidden');
+  }
+  const prev = list.length > 1 ? by[list[list.length - 2].key] || 0 : 0;
+  const pctTxt = (a, b) => { const p = ((a - b) / b) * 100; return `${p >= 0 ? 'naik' : 'turun'} ${Math.abs(p).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%`; };
+  if (prev && est > 0) {
+    $('trend-note').textContent = `Estimasi ${cm} ${pctTxt(total, prev)} dibanding ${pm}. Aktual sampai hari ini ${pctTxt(act, prev)}.`;
+  } else if (prev) {
+    $('trend-note').textContent = `${cm} ${pctTxt(act, prev)} dibanding ${pm}.`;
   } else {
     $('trend-note').textContent = '';
   }
