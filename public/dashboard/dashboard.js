@@ -10,6 +10,8 @@ const fmtD = (s) => { const d = new Date(s + 'T00:00:00'); return `${d.getDate()
 const num = (n) => Math.round(Number(n) || 0).toLocaleString('id-ID');
 // Angka ditulis lengkap (owner 2026-12-17: jangan disingkat jadi jt/rb).
 const short = (n) => { n = Number(n) || 0; return (n < 0 ? '−' : '') + num(Math.abs(n)); };
+// Label tren: dalam juta, 1 angka di belakang koma, tanpa Rp/jt (owner 2026-12-17). Contoh 14.063.000 -> 14,1.
+const jt = (n) => (Math.round((Number(n) || 0) / 1e5) / 10).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const money = (n) => (n < 0 ? '(' + rp(-n) + ')' : rp(n));
 const signed = (n) => (n < 0 ? '−' : '') + rp(Math.abs(n));
 const isOwner = (e) => e.role === 'owner';
@@ -191,7 +193,7 @@ function trend(rows, t0) {
       bar.append(e, a);
       bar.title = `Aktual ${rp(act)} + estimasi ${rp(est)} = ${rp(total)}`;
     }
-    const lbl = el('b'); lbl.append(el('span', 'full', rp(shown)), el('span', 'short', short(shown))); lbl.title = rp(shown);
+    const lbl = el('b', '', jt(shown)); lbl.title = rp(shown);
     const mon = el('span', '', m.label); if (cur && est > 0) mon.append(el('small', '', '(est.)'));
     c.append(lbl, bar, mon);
     return c;

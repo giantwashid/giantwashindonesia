@@ -50,7 +50,7 @@ a { color: var(--accent); }
 .trend { display: flex; align-items: flex-end; gap: 14px; height: 260px; }
 .tb { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
 .tb b { font-size: 14px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.tb i { display: block; width: 100%; max-width: 84px; align-self: center; background: var(--bar); border-radius: 14px 14px 6px 6px; min-height: 6px; }
+.tb i { flex-shrink: 0; display: block; width: 100%; max-width: 84px; align-self: center; background: var(--bar); border-radius: 14px 14px 6px 6px; min-height: 6px; }
 .tb > span { font-size: 13px; line-height: 18px; height: 18px; color: var(--muted); text-align: center; white-space: nowrap; position: relative; }
 .tb > span small { position: absolute; left: 0; right: 0; top: 100%; font-size: 11px; line-height: 14px; font-weight: 700; color: #2f8a4e; }
 .trend { margin-bottom: 14px; }
@@ -119,8 +119,7 @@ details.more summary { cursor: pointer; font-weight: 700; font-size: 14px; color
   .kpi .v { font-size: 19px; letter-spacing: -0.4px; }
   .card { padding: 22px; border-radius: 22px; }
   .trend { gap: 8px; }
-  /* Angka lengkap dibaca dari bawah ke atas supaya tidak terpotong di kolom sempit */
-  .tb b { font-size: 11px; writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; white-space: nowrap; overflow-wrap: normal; }
+  .tb b { font-size: 12px; }
   .tb b .full { display: none; }
   .tb b .short { display: inline; }
 }
