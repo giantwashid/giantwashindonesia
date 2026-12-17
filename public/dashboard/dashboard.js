@@ -185,14 +185,15 @@ function trend(rows, t0) {
     const c = el('div', 'tb' + (cur ? ' now' : ''));
     const bar = el('i'); bar.style.height = Math.max(2, (shown / max) * 78) + '%';
     if (cur && est > 0) {
-      bar.className = 'stack';
+      bar.className = 'tbs';
       const e = el('u', 'est'); e.style.flexGrow = est;
       const a = el('u', 'act'); a.style.flexGrow = act;
       bar.append(e, a);
       bar.title = `Aktual ${rp(act)} + estimasi ${rp(est)} = ${rp(total)}`;
     }
     const lbl = el('b'); lbl.append(el('span', 'full', rp(shown)), el('span', 'short', short(shown))); lbl.title = rp(shown);
-    c.append(lbl, bar, el('span', '', m.label + (cur && est > 0 ? ' (est.)' : '')));
+    const mon = el('span', '', m.label); if (cur && est > 0) mon.append(el('small', '', '(est.)'));
+    c.append(lbl, bar, mon);
     return c;
   }));
   $('trend-range').textContent = `${BULAN[first.getMonth()]} – ${BULAN[last.getMonth()]} ${last.getFullYear()}`;
